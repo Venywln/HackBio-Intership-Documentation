@@ -1,0 +1,58 @@
+#Project 2: Installing Bioinformatics Software on Terminal
+
+#Activate base conda environment
+wget https://repo.anaconda.com/archive/Anaconda3-2024.06-1-Linux-x86_64.sh
+bash Anaconda3-2024.06-1-Linux-x86_64.sh
+echo 'export PATH="$HOME/anaconda3/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+conda --version
+conda init #close terminal and reopen
+conda activate base
+
+#Create a conda environment named 'funtools'
+conda create --name funtools
+
+#Activate the 'funtools' environment
+conda activate funtools
+
+#Install Figlet using apt-get
+sudo apt-get update
+sudo apt-get install figlet
+
+#Run figlet
+figlet Veny Wulansari
+
+#Install 'bwa' through the bioconda channel
+conda install -c bioconda bwa
+bwa
+
+#Install 'blast' through the bioconda channel
+conda install -c bioconda blast
+blastn -version
+
+#Install 'samtools' through the bioconda channel
+conda install -c bioconda samtools
+samtools --version
+
+#Install 'bedtools' through the bioconda channel
+conda install -c bioconda bedtools
+bedtools --version
+
+#Install 'spades.py' through the bioconda channel
+conda install -c bioconda spades
+spades.py --version
+
+#Install 'bcftools' through the bioconda channel
+conda install -c bioconda bcftools
+bcftools --version
+
+#Install 'fastp' through the bioconda channel
+conda install -c bioconda fastp
+fastp --version
+
+#Install 'multiqc' through the bioconda channel
+conda install -c bioconda multiqc
+multiqc --version
+
+
+

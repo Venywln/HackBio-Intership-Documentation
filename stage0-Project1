@@ -1,0 +1,66 @@
+#Project 1: Bash Basic
+
+#Print name
+echo 'Veny Wulansari'
+
+#Create a folder
+mkdir veny_wulansari
+
+#Create biocomputing directory and change to that directory in one line
+mkdir biocomputing && cd biocomputing
+
+#Download files
+wget https://raw.githubusercontent.com/josoga2/dataset-repos/main/wildtype.fna
+wget https://raw.githubusercontent.com/josoga2/dataset-repos/main/wildtype.gbk
+wget https://raw.githubusercontent.com/josoga2/dataset-repos/main/wildtype.gbk
+
+#Move .fna file to my name folder
+mv wildtype.fna ../veny_wulansari
+
+#Delete duplicate .gbk file
+rm wildtype.gbk.1
+
+#Confirm if the .fna file is mutant or wild type
+cd ../veny_wulansari
+nano mutant_checking.sh
+
+#mutant_checking.sh script
+#---------------------------
+#!/bin/bash/
+
+if grep -q "tatatata" wildtype.fna; then
+  echo "Mutant"
+elif grep -q "tata" wildtype.fna; then
+  echo "Wild type"
+else
+  echo "Not found"
+fi
+#---------------------------
+
+bash mutant_checking.sh
+
+#Print all matching mutant lines into a new file
+grep "tatatata" wildtype.fna > mutant_lines.txt
+
+#Count number of lines (excluding header) in the .gbk file
+cd ../biocomputing
+sed -n '/^ORIGIN/,/^\/\//p' wildtype.gbk | tail -n +2 | wc -l
+
+#Print the sequence length of the .gbk file. (Use the LOCUS tag in the first line)
+grep "^LOCUS" wildtype.gbk | awk '{print $3}'
+
+#Print the source organism of the .gbk file. (Use the SOURCE tag in the first line)
+grep "^SOURCE" wildtype.gbk | awk '{print $2}'
+
+#List all the gene names of the .gbk file. Hint {grep '/gene='}
+grep '/gene=' wildtype.gbk | awk -F\" '{print $2}'
+
+#Clear terminal space and print all commands used today
+cd
+clear
+history
+
+#List the files in the two folders
+ls -lh biocomputing veny_wulansari
+
+
